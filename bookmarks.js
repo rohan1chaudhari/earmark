@@ -248,7 +248,7 @@ function pending(bm) {
     bm.status === 'processing' ? el('div', { class: 'progress' }, el('span', {})) : null,
     bm.message ? el('p', { class: 'idea' }, bm.message) : null,
     el('p', { class: 'foot' },
-      el('a', { class: 'src', href: url, target: '_blank', rel: 'noopener' }, bm.title || bm.media_id),
+      el('a', { class: 'src', href: url, target: '_blank', rel: 'noopener', title: bm.title || '' }, el('span', { class: 'name' }, bm.title || bm.media_id)),
       el('span', { class: 'acts shown' },
         bm.status === 'error' || bm.status === 'queued' ? el('button', { class: 'link', onclick: act(bm, 'earmark:retry') }, 'Try again') : null,
         el('button', { class: 'link', onclick: act(bm, 'earmark:delete') }, 'Delete'),
