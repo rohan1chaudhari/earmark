@@ -162,3 +162,34 @@ body:not(.library) main { max-width: 700px; padding-top: 36px; }
   .how { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .spinner, .progress span { animation-duration: 4s; } }
+
+/* Details: link to the reading page */
+.details .open-tab { margin: 0; font-size: 12.5px; }
+.details .open-tab a { color: var(--muted); }
+.details .open-tab a:hover { color: var(--accent); text-decoration: none; }
+
+/* Reading page: one note in its own tab */
+body.reading main { max-width: 720px; padding: 28px 24px 120px; }
+body.reading .top { margin-bottom: 44px; }
+body.reading .kicker { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); text-wrap: pretty; }
+body.reading h2 { font: 680 34px/1.15 var(--sans); letter-spacing: -0.028em; margin: 0 0 16px; text-wrap: balance; }
+body.reading .gist { margin: 0 0 22px; font-size: 19px; line-height: 1.5; color: color-mix(in srgb, var(--text) 82%, var(--bg)); text-wrap: pretty; }
+body.reading .points { gap: 10px; }
+body.reading .points li { font-size: 17px; line-height: 1.55; padding-left: 22px; }
+body.reading .points li::before { top: .68em; }
+body.reading .quote { margin: 26px 0 0; }
+body.reading .details { margin-top: 36px; padding-top: 30px; border-top: 1px solid var(--line); gap: 28px; font-size: 17px; }
+body.reading .details .remember { padding: 14px 18px; border-radius: 10px; font-size: 18px; line-height: 1.5; }
+body.reading .details section { gap: 10px; }
+body.reading .details h5 { font-size: 12.5px; }
+body.reading .details ul { gap: 8px; padding-left: 22px; }
+body.reading .details li { line-height: 1.6; }
+body.reading .details li ul { margin-top: 6px; gap: 4px; font-size: 15.5px; }
+body.reading .terms { gap: 8px 18px; }
+@media (max-width: 560px) { body.reading h2 { font-size: 26px; } body.reading .top { margin-bottom: 28px; } }
+@media print {
+  body.reading { background: #fff; }
+  body.reading .top { display: none; }
+  body.reading main { max-width: none; padding: 0; }
+  body.reading .details section, body.reading .details .remember { break-inside: avoid; }
+}

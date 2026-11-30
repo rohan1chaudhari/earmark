@@ -1,4 +1,5 @@
 import { fmtTime, playUrl, clipUrl, renderNote, noteFilename } from './lib/pipeline.js';
+import { el, detailsNodes, notePageUrl } from './lib/view.js';
 import { filterBookmarks, groupByVideo, facets, isFiltered, localDayBounds, transcriptParagraphs } from './lib/library.js';
 
 const $ = (id) => document.getElementById(id);
@@ -16,20 +17,6 @@ const viewButtons = [...document.querySelectorAll('[data-view]')];
 let bookmarks = [];
 let view = 'latest';
 try { if (localStorage.getItem('earmark:view') === 'videos') view = 'videos'; } catch {}
-
-function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (k === 'class') node.className = v;
-    else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
-    else if (v !== false && v != null) node.setAttribute(k, v);
-  }
-  for (const c of children.flat(Infinity)) {
-    if (c == null || c === false) continue;
-    node.append(c.nodeType ? c : document.createTextNode(String(c)));
-  }
-  return node;
-}
 
 const send = (msg) => chrome.runtime.sendMessage(msg);
 const act = (bm, type, extra = {}) => async () => { await send({ type, id: bm.id, ...extra }); render(); };
@@ -147,15 +134,9 @@ function fullTranscript(bm) {
 // model the first time they are opened, then kept with the bookmark.
 function detailedNotes(bm) {
   const box = el('div', { class: 'details' });
-  // replaceChildren does not flatten arrays, so flatten here and drop empties.
-  const show = (d) => box.replaceChildren(...[
-    d.takeaway ? el('p', { class: 'remember' }, el('b', {}, 'Remember'), d.takeaway) : null,
-    d.sections.map((s) => el('section', {},
-      el('h5', {}, s.heading),
-      el('ul', {}, s.points.map((pt) => el('li', {}, pt.text, pt.sub.length ? el('ul', {}, pt.sub.map((x) => el('li', {}, x))) : null))))),
-    d.terms.length ? el('section', {}, el('h5', {}, 'Terms'),
-      el('dl', { class: 'terms' }, d.terms.map((x) => [el('dt', {}, x.term), el('dd', {}, x.meaning)]))) : null,
-  ].flat(Infinity).filter(Boolean));
+  const show = (d) => box.replaceChildren(
+    el('p', { class: 'open-tab' }, el('a', { href: notePageUrl(bm.id), target: '_blank', rel: 'noopener' }, 'Open in a tab ↗')),
+    ...detailsNodes(d));
   const ask = async () => {
     box.replaceChildren(el('p', { class: 'meta transcript-status' }, el('span', { class: 'spinner' }), ' Writing detailed notes… about 15 seconds.'));
     const res = await send({ type: 'earmark:details', id: bm.id });
